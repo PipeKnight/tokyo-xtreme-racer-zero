@@ -1,0 +1,58 @@
+# Tokyo Xtreme Racer Zero for Windows
+
+Local development build. Prepare a native runner from your own PlayStation 2 disc with [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp/tree/157e1781de61c1b338986a8f6350024838c048f1). The launcher, patches and tests build on the R: Racing Evolution and WRC projects. Keep the game, generated code, cache, logs and memory cards in ignored local storage.
+
+## Disc variants
+
+PBPX_955.06 selects BOMBAND.ENG with CDDATA.000 or BOMBAND.RUS with CDDATA.RUS. The game identifies its saves as SLES-50115 and requested PAL (SetGsCrt mode 0x3). Use `-DiscLanguage Russian` for both Prepare and Play to select the alternate program. English is the default. During Prepare the inspector stages only the requested game executable in the local build folder. Each program gets a separate cache. Use separate player directories when testing incompatible saves.
+
+## First run
+
+Use 64-bit PowerShell on Windows. Supply an extracted DVD ISO and keep it available for subsequent launches. If you have a compatible portable toolchain, add `-ToolsDirectory 'C:\path\to\portable'` to each command. Otherwise setup provisions tools locally.
+
+~~~powershell
+$disc = 'C:\Games\TXRZ.iso'
+.\scripts\Run-Windows.ps1 -Disc $disc -Mode Inspect
+.\scripts\Run-Windows.ps1 -Disc $disc -Mode Prepare
+.\scripts\Run-Windows.ps1 -Disc $disc -Mode Play -Direct
+~~~
+
+The inspector reads SYSTEM.CNF, the boot executable, CDDATA.LOC, CDDATA.000 and MOV/NIGHT.PSS. It checks the MIPS ELF and compares the selected program bytes when reusing local runners. The checksum in the setup script authenticates the backend download only. An alternate layout with a different opening movie path needs separate review.
+
+## Options and limitations
+
+- Use `-ControllerLayout classic`, `racing-triggers` or `wheel`. The trigger layout maps RT and LT to pressure on Cross and Square. Face buttons remain available. Physical adaptive resistance is pending.
+- F6 calibrates the wheel and pedals. Leave physical output disabled. For simulated PS2 USB feedback, set `$env:PS2_WHEEL_FFB = 'trace'` before launching with the wheel layout. This records requests without driving the motor.
+- `-WindowSize 3440x1440`, `-Fullscreen`, `-Widescreen` and `-RenderScale 1` through `4` are separate controls. Widescreen requests 16:9. Wider windows retain the picture aspect. Expanded horizontal FOV is pending.
+- The player directory defaults to `local/player`. Use a separate `-DataDirectory` for tests. The opening warm-up uses temporary state. Only the SLES-50115 1.01 opening currently has a test route. Other revisions use live compilation.
+- If the NVIDIA Direct3D 12 driver faults during preparation, setup tries Vulkan in a fresh directory. A successful Vulkan recovery records a local preference. An explicit `PS2_GPU_BACKEND` on a play command takes priority. A graphics fault while playing is not automatically retried.
+
+## Checks
+
+~~~powershell
+python -B -m unittest discover -s scripts
+$tools = 'C:\path\to\portable'
+$native = 'C:\path\to\backend\build\native-txrz-sles-50115-0001'
+.\scripts\Test-Controls.ps1 -NativeDirectory $native -ToolsDirectory $tools
+~~~
+
+The control checks use SDL virtual devices, guest pad responses and a mock motor. The test pauses the guest, verifies that input is suppressed and closes the menu before measuring pressure. The default quick menu selects Resume with A, so the test uses X to verify suppression and B to exit.
+
+## Repeatable capture
+
+After Prepare, run `.\scripts\Test-Route.ps1 -Disc $disc` with the same setup and tool directories. The script starts at frame zero in a fresh local profile and checks for a clean stop and capture files. Inspect the frames manually. The script sends guest buttons directly. A successful capture says nothing about physical pedals or force feedback.
+
+## Development checks on 15 December 2026
+
+Windows x64, NVIDIA RTX 4070, headless Vulkan, 1×. These checks cover the supplied disc variants only. Separate cold builds shared development tools and backend source on this PC. The disc inspector selected only the intended game across five local images.
+
+- The first opening stopped at the blank memory card prompt. Selecting Yes to continue reached the title screen, car shop, TYPE-ST205, name and plate entry, Quest and the Kasumigaseki course selector. The car entered C1 and reached Miyakezaka JCT in traffic.
+- The setup route uses a disposable card and reaches the showroom. This game used statically compiled EE code up to that point. The cache manifest can declare static EE only when live translation was monitored and no missing EE code was reported. VU libraries are required. The cold run published two VU libraries and a repeat reused the manifest. Cold setup under load took more than five minutes.
+- The game loads a USB force feedback driver. This does not establish that it sends racing forces to the wheel.
+- Pending game checks include Quest progress, Quick Race, replay and a cold save reload.
+
+### Release checks still open
+
+- The virtual checks passed 62 classic, 64 racing, 22 wheel, 42 feedback and 38 motor assertions. Test partial throttle, braking, calibration, unplugging and reconnecting in a race. Keep physical feedback off until game commands are verified.
+- Review audio, cold and warm frame times, display modes, 2× and ultrawide output on hardware. Check both graphics APIs and the integrated GPU.
+- Test independent setup and recovery, package a portable EXE and matching Easy Setup ZIP, verify provenance and updates, then validate the RecompLauncher profile. No public release has been verified.

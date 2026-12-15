@@ -49,4 +49,15 @@ foreach ($n in $frames) {
         throw "Missing or incomplete capture at frame $n"
     }
 }
+if ($RenderScale -le 2) {
+    $location = if ($SetupDirectory) { $SetupDirectory } else { Join-Path $root 'local/setup' }
+    $tools = if ($ToolsDirectory) { $ToolsDirectory } else { Join-Path $location 'portable' }
+    $python = Join-Path $tools 'python/python.exe'
+    if ($PSVersionTable.PSVersion.Major -le 5) { $python = [Management.Automation.WildcardPattern]::Escape($python) }
+    foreach ($n in 9360,9890,11360,12660) {
+        $frame = Join-Path "$session/frames" ('frame_{0:D5}.ppm' -f $n)
+        & $python -B -I (Join-Path $PSScriptRoot 'Check-Counters.py') $frame
+        if ($LASTEXITCODE) { throw "Review the counters at frame $n in $session/frames." }
+    }
+}
 Write-Output "Capture complete. Review Continue without saving, car shop, TYPE-ST205 plate entry and C1 in $session/frames."

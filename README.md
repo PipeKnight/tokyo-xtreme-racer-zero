@@ -94,13 +94,27 @@ Windows x64, NVIDIA RTX 4070, headless Vulkan, 1×. These checks cover the suppl
 
 Setup and unattended captures now start up to two VU compiler jobs at normal priority. Raising the priority of a compiler wrapper after launch can leave its child processes at low priority. Interactive play keeps the backend defaults.
 
+### Instrument readability
+
+The odometer, trip meter and speed display use small indexed sprites. The game places the sprites between scanlines and samples every other row. On the captured C1 drive this hid horizontal strokes, making zeros look like vertical bars. The Zero launcher now blends adjacent rows on matching half-height sprites. The filter restores the texture state immediately after each draw. Set `PS2_TXRZ_HUD=0` for the original sampling. Clear the override after comparison.
+
+On the first C1 drive, `Test-Route.ps1` checks the leading zeros at frames 9360, 9890, 11360 and 12660 at 1× and 2×. The check is specific to a new profile and this route. To compare a pair of identical frames, run the following from the repository root.
+
+~~~powershell
+python scripts/Check-Counters.py local/fixed.ppm --original local/original.ppm
+~~~
+
+Both images must use the same frame, renderer and scale. The check requires readable zero strokes, a change in both instrument areas and identical pixels elsewhere. Review the moving speed and other text visually. The filter uses the sprite format and dimensions and may affect other matching art.
+
+On the English SLES-50115 program, 20 matched pairs passed across Direct3D 12 and Vulkan at 1× and 2× and the software renderer at 1×. The check rejected the unfiltered sample in each pair. The full opening drive reached 12,690 frames on Direct3D 12 at 1× and Vulkan at 2× in English and on Vulkan at 2× in Russian. All four driving samples passed in each run, with zero reported blocking EE compilations on the cold profiles.
+
 ### Presentation smoke test
 
 A windowed 1280×720 Vulkan launch on the RTX 4070 reached the 200-frame limit with VSync On at 1× (FIFO). The runner log confirmed the requested presentation mode. This short run does not measure race performance or audio sync.
 
 ### Local package check
 
-Setup used a fresh player profile and a shared QA toolchain. A separate first build created the game runner from the disc in the same build tree. The packaged profile passed preparation, 200 frames of direct play, repair after a missing VU library and 200 frames of normal portable play without rewriting the completed cache marker. The check used Vulkan on Windows x64. No player memory card was created. A separate C1 drive reached the Tanimachi and Ichino Bridge junctions. Leaving the route showed zero battles. Rival challenge and the partly clipped trip digits above the map need review.
+Setup used a fresh player profile and a shared QA toolchain. A separate first build created the game runner from the disc in the same build tree. The packaged profile passed preparation, 200 frames of direct play, repair after a missing VU library and 200 frames of normal portable play without rewriting the completed cache marker. The check used Vulkan on Windows x64. No player memory card was created. A separate C1 drive reached the Tanimachi and Ichino Bridge junctions. Leaving the route showed zero battles. That drive did not test a rival challenge.
 
 ### Release checks still open
 

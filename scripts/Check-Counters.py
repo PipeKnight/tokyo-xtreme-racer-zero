@@ -1,4 +1,4 @@
-"""Check the first C1 drive's zero digits in a native or upscaled P6 frame."""
+"""Check the C1 counters or the restored garage record in a native or upscaled P6 frame."""
 
 import argparse
 from pathlib import Path
@@ -33,6 +33,23 @@ def check_counter(scale, rgb):
                 raise ValueError(f"{label} digit {digit + 1} has incomplete strokes {values}")
 
 
+def check_record(scale, rgb):
+    """Recognize the 0/1/0 record on the English User Information page."""
+    def bright(x, y):
+        pos = 3 * scale * (640 * scale * y + x)
+        return min(rgb[pos:pos + 3]) >= 125
+
+    # Read the vertical strokes in the middle of each digit. The zero on a
+    # no-battle card has two outer strokes instead of the narrow central one.
+    zero = (True, False, False, True)
+    one = (False, True, False, False)
+    for label, y, expected in (("win", 118, zero), ("loss", 136, one), ("draw", 152, zero)):
+        for row in (y, y + 1):
+            actual = tuple(bright(x, row) for x in (273, 275, 278, 282))
+            if actual != expected:
+                raise ValueError(f"Unexpected {label} digit in the restored garage at row {row}")
+
+
 def compare(scale, rgb, original):
     if len(rgb) != len(original):
         raise ValueError("Compare the same render scale")
@@ -62,9 +79,15 @@ def compare(scale, rgb, original):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("frame", type=Path)
-    parser.add_argument("--original", type=Path, help="identical capture with PS2_TXRZ_HUD=0")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--battle-record", action="store_true", help="check the first C1 loss after restart")
+    mode.add_argument("--original", type=Path, help="identical capture with PS2_TXRZ_HUD=0")
     args = parser.parse_args()
     factor, pixels = load(args.frame)
+    if args.battle_record:
+        check_record(factor, pixels)
+        print(f"Restored 0 wins, 1 loss and 0 draws at {factor}x.")
+        raise SystemExit(0)
     check_counter(factor, pixels)
     if args.original:
         print("Changed counter and speedometer pixels", compare(factor, pixels, load(args.original)[1]))

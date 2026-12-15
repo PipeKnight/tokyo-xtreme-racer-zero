@@ -90,7 +90,7 @@ Windows x64, NVIDIA RTX 4070, headless Vulkan, 1×. These checks cover the suppl
 - The setup route uses a disposable card and reaches the showroom. This game used statically compiled EE code up to that point. The cache manifest can declare static EE only when live translation was monitored and no missing EE code was reported. VU libraries are required. The cold run published two VU libraries and a repeat reused the manifest. Two cold setups under different background loads took over five minutes and 175 seconds respectively. These runs do not isolate the effect of worker priority.
 - The game loads a USB force feedback driver. This does not establish that it sends racing forces to the wheel.
 - After driving on C1, Quest saved to a dedicated test card. A new process with a copy of that card and no snapshot restored the red TYPE-ST205 on day 2 with $160. The Russian program reached the localized showroom.
-- Pending game checks include saving a battle result, Quick Race and replay.
+- Pending game checks include winning a battle, Quick Race and replay.
 
 Setup and unattended captures now start up to two VU compiler jobs at normal priority. Raising the priority of a compiler wrapper after launch can leave its child processes at low priority. Interactive play keeps the backend defaults.
 
@@ -111,6 +111,20 @@ On the English SLES-50115 program, 20 matched pairs passed across Direct3D 12 an
 ### Presentation smoke test
 
 A windowed 1280×720 Vulkan launch on the RTX 4070 reached the 200-frame limit with VSync On at 1× (FIFO). The runner log confirmed the requested presentation mode. This short run does not measure race performance or audio sync.
+
+### C1 battle and save recovery
+
+Run `.\scripts\Test-Route.ps1 -Disc $disc -Battle` after preparation. Keep the English route selected. The script creates a separate profile, enters Shiba Park on C1 Inner, flashes the headlights with R2 and races Rolling 2. It returns to the garage and uses System → Save Game File. The script only formats its own fresh test card. It then exits the runner, copies the card into a separate profile, boots from disc, selects Continue and opens User Information with R2.
+
+Review frames 14400, 15640 and 16800 for the opponent, prize and day summary. Check frame 4810 in the reload folder for the restored statistics. The English check at 1× and 2× rejects a day 2 garage with no battle. Check the money, mileage and speeds visually. The reload also requires nonzero page reads, zero writes and a byte-identical card.
+
+On Windows x64 with Vulkan, the English SLES-50115 route completed 23,830 frames and a 5,200-frame reboot at 1× cold and 2× with setup. Both recorded one loss, $20 earned, a $180 balance on day 2, 98 km/h maximum speed, 71 km/h battle speed and 1 km total mileage. Each reboot read 361 pages and wrote none. Both runs reported zero blocking EE translations. The different cache states preclude a performance comparison.
+
+### Shared setup and short captures
+
+When another setup owns the same build directory, the Windows setup script waits up to five minutes for the exclusive file handle. It reports progress every 20 seconds. Let the other setup finish before retrying. Keep the lock file in place. The file may exist when no process owns it. Other file errors still stop setup immediately.
+
+`Test-Route.ps1` waits for queued VU jobs before the runner exits. Short captures previously interrupted the last compiler or linker processes, which could leave a code 1 message after the frame limit. The PowerShell runner enables this wait for headless frame captures and the existing setup warm-up. Exclude shutdown time from frame-time measurements.
 
 ### Local package check
 

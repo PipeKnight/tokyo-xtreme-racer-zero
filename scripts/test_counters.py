@@ -16,6 +16,25 @@ def counter_pixels(scale=1):
 
 
 class CounterTests(unittest.TestCase):
+    def test_restored_battle_record(self):
+        for factor in (1, 2):
+            rgb = bytearray(640 * 448 * 3 * factor ** 2)
+            for y in (118, 119, 136, 137, 152, 153):
+                for x in (273, 282):
+                    offset = 3 * factor * (640 * factor * y + x)
+                    rgb[offset:offset + 3] = bytes([190]) * 3
+            with self.assertRaisesRegex(ValueError, "loss"):
+                api["check_record"](factor, rgb)
+            for y in (136, 137):
+                offset = 3 * factor * (640 * factor * y + 273)
+                rgb[offset:offset + 30 * factor] = bytes(30 * factor)
+                rgb[offset + 6 * factor:offset + 6 * factor + 3] = bytes([190]) * 3
+            api["check_record"](factor, rgb)
+
+    def test_missing_statistics(self):
+        with self.assertRaisesRegex(ValueError, "win"):
+            api["check_record"](1, bytes(640 * 448 * 3))
+
     def test_native_and_upscaled_strokes(self):
         for factor in (1, 2):
             api["check_counter"](factor, counter_pixels(factor))

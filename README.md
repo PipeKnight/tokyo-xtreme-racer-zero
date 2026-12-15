@@ -47,9 +47,12 @@ After Prepare, run `.\scripts\Test-Route.ps1 -Disc $disc` with the same setup an
 Windows x64, NVIDIA RTX 4070, headless Vulkan, 1×. These checks cover the supplied disc variants only. Separate cold builds shared development tools and backend source on this PC. The disc inspector selected only the intended game across five local images.
 
 - The first opening stopped at the blank memory card prompt. Selecting Yes to continue reached the title screen, car shop, TYPE-ST205, name and plate entry, Quest and the Kasumigaseki course selector. The car entered C1 and reached Miyakezaka JCT in traffic.
-- The setup route uses a disposable card and reaches the showroom. This game used statically compiled EE code up to that point. The cache manifest can declare static EE only when live translation was monitored and no missing EE code was reported. VU libraries are required. The cold run published two VU libraries and a repeat reused the manifest. Cold setup under load took more than five minutes.
+- The setup route uses a disposable card and reaches the showroom. This game used statically compiled EE code up to that point. The cache manifest can declare static EE only when live translation was monitored and no missing EE code was reported. VU libraries are required. The cold run published two VU libraries and a repeat reused the manifest. Two cold setups under different background loads took over five minutes and 175 seconds respectively. These runs do not isolate the effect of worker priority.
 - The game loads a USB force feedback driver. This does not establish that it sends racing forces to the wheel.
-- Pending game checks include Quest progress, Quick Race, replay and a cold save reload.
+- After driving on C1, Quest saved to a dedicated test card. A new process with a copy of that card and no snapshot restored the red TYPE-ST205 on day 2 with $160. The Russian program reached the localized showroom.
+- Pending game checks include saving a battle result, Quick Race and replay.
+
+Setup and unattended captures now start up to two VU compiler jobs at normal priority. Raising the priority of a compiler wrapper after launch can leave its child processes at low priority. Interactive play keeps the backend defaults.
 
 ### Release checks still open
 

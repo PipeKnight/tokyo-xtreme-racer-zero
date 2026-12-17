@@ -23,7 +23,8 @@
   ],
   "start": {
     "program": [
-      "TXRZeroRecomp-Windows-x64.exe"
+      "TXRZeroRecomp-Windows-x64.exe",
+      "TXRZeroRecomp-Linux-x64.AppImage"
     ],
     "args": [
       "--disc",
@@ -37,7 +38,8 @@
   },
   "prepare": {
     "program": [
-      "TXRZeroRecomp-Windows-x64.exe"
+      "TXRZeroRecomp-Windows-x64.exe",
+      "TXRZeroRecomp-Linux-x64.AppImage"
     ],
     "args": [
       "--prepare",

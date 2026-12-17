@@ -7,7 +7,7 @@ on:
       macos_runner:
         description: Apple Silicon runner image
         type: choice
-        default: macos-15
+        default: macos-26
         options:
           - macos-15
           - macos-26
@@ -137,7 +137,7 @@ jobs:
   macos:
     if: github.event_name == 'workflow_dispatch'
     needs: linux
-    runs-on: ${{ inputs.macos_runner == 'macos-26' && 'macos-26' || 'macos-15' }}
+    runs-on: ${{ inputs.macos_runner == 'macos-15' && 'macos-15' || 'macos-26' }}
     permissions:
       contents: read
       attestations: write

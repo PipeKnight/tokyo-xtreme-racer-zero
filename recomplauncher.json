@@ -16,7 +16,8 @@
         }
       ],
       "check": {
-        "iso9660": "CDDATA.LOC"
+        "iso9660": "CDDATA.LOC",
+        "ids": ["SLES-50115", "SLUS-20189", "SLPS-25028", "SLPS-73402", "SLPM-74211", "PBPX-95506"]
       }
     }
   ],

@@ -1,8 +1,16 @@
 # Tokyo Xtreme Racer Zero for Windows
 
-**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.4/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.4/TXRZeroRecomp-v0.1.4-Windows-x64.zip) · [v0.1.4 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.4)
+**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.5/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.5/TXRZeroRecomp-v0.1.5-Windows-x64.zip) · [v0.1.5 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.5)
 
 Prepare a native runner from your own PlayStation 2 disc with [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp/tree/157e1781de61c1b338986a8f6350024838c048f1). The launcher, patches and tests build on the R: Racing Evolution and WRC projects. Keep the game, generated code, cache, logs and memory cards in ignored local storage.
+
+## Changes in v0.1.5
+
+RecompLauncher Easy Setup now checks the disc boot ID and the root file `CDDATA.LOC`. The game still verifies its own archives and program before building. No whole-disc hash is required. The shared `PBPX_955.06` language selector requires the matching game files.
+
+If Easy Setup rejects a different pressing, try the portable EXE directly. It still checks the disc structure independently of the launcher ID list. Please report the boot ID and region, without uploading game files.
+
+Known boot IDs for Easy Setup include `SLES-50115`, `SLUS-20189`, `SLPS-25028`, `SLPS-73402`, `SLPM-74211`, `PBPX-95506`. Regional IDs are candidates for recognition. They do not certify gameplay on every release. See the [RecompLauncher input guide](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md#ids-for-each-console) and [PCSX2 game index](https://github.com/PCSX2/pcsx2/blob/master/bin/resources/GameIndex.yaml).
 
 ## Changes in v0.1.4
 

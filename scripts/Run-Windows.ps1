@@ -128,7 +128,14 @@ try {
                 if ($LASTEXITCODE -ne 0 -or !$lines.Count) { throw "$Label failed to start." }
                 Write-Host "  $Label $($lines[0])"
             }
-            Main
+            try { Main }
+            catch {
+                # Main rechecks the verified archives and clears its own partial extraction.
+                if ($_.Exception.Message -notlike 'tar.exe could not unpack *') { throw }
+                Write-Warning 'Windows tar failed. Retrying portable setup with .NET ZIP extraction.'
+                $NoTar = $true
+                Main
+            }
         }
         [IO.File]::WriteAllText($probes, $backendRevision)
     }
@@ -346,7 +353,10 @@ try {
     $runnerArgs = @('--disc', $discUnix, '--game-dir', $player, '--no-record')
     if ($program) { $runnerArgs = @($program) + $runnerArgs }
     if (!$Headless) { $runnerArgs += '--window' }
-    if ($Fullscreen) { $runnerArgs += '--fullscreen' }
+    if ($Fullscreen) {
+        if ($null -eq $env:SDL_WINDOWS_DPI_AWARENESS) { $env:SDL_WINDOWS_DPI_AWARENESS = 'permonitorv2' }
+        $runnerArgs += '--fullscreen'
+    }
     if ($Widescreen -or $WideCamera) { $runnerArgs += '--widescreen' }
     $runnerArgs += if ($identity.video -eq 'PAL') { '--pal' } else { '--ntsc' }
     if (!$NoSave) { $runnerArgs += '--memcard', (Join-Path $player ("txrz-" + $identity.serial.ToLowerInvariant() + '.ps2')) }

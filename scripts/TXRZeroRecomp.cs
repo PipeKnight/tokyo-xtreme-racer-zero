@@ -25,7 +25,7 @@ internal static class TXRZeroRecomp
         "              [--prepare | --inspect-disc | --direct]\n" +
         "              [--fullscreen | --windowed] [--widescreen] [--wide-camera]\n" +
         "              [--presentation standard|sdl]\n" +
-        "              [--window-size WIDTHxHEIGHT] [--render-scale 1..4|auto]\n" +
+        "              [--window-size WIDTHxHEIGHT] [--render-scale 1..4|auto|low-spec|low-spec-single]\n" +
         "              [--controller-layout classic|racing-triggers|wheel]\n" +
         "              [--vsync auto|on|off] [--disc-language english|russian]\n" +
         "              [--frame-limit N] [--headless] [--no-save]\n\n" +

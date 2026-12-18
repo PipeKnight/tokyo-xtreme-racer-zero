@@ -281,6 +281,24 @@ try {
                 }
             }
             # The SDL change replaces one condition in the original window hook.
+            # The camera rewrites the draw calls beside both HUD hooks. Only
+            # accept that layout if the complete HUD insertions are still there.
+            if (!$applied -and $patchName -eq 'ps2-native-recomp-txrz-hud.patch') {
+                $widePatch = Join-Path $root 'patches/ps2-native-recomp-z-wide-camera.patch'
+                & (Get-TxrCommandPath $git) -C $backend apply --check --reverse --no-index '--include=runtime/src/gs/gs.cpp' $widePatch 2>$null
+                if ($LASTEXITCODE -eq 0) {
+                    $source = [IO.File]::ReadAllText((Join-Path $backend 'runtime/src/gs/gs.cpp')).Replace("`r`n", "`n")
+                    $blocks = [regex]::Matches([IO.File]::ReadAllText($patch).Replace("`r`n", "`n"), '(?m)(?:^\+(?!\+\+ )[^\n]*\n)+')
+                    $applied = $blocks.Count -eq 3
+                    $offset = 0
+                    foreach ($block in $blocks) {
+                        $text = $block.Value -replace '(?m)^\+', ''
+                        $at = $source.IndexOf($text, $offset, [StringComparison]::Ordinal)
+                        if ($at -lt 0) { $applied = $false; break }
+                        $offset = $at + $text.Length
+                    }
+                }
+            }
             # The wide camera extends the display diagnostics and the SDL window hook.
             if (!$applied -and $patchName -eq 'ps2-native-recomp-txr-display.patch') {
                 $widePatch = Join-Path $root 'patches/ps2-native-recomp-z-wide-camera.patch'

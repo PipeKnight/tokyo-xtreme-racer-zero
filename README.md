@@ -1,8 +1,18 @@
 # Tokyo Xtreme Racer Zero
 
-**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.10/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.10/TXRZeroRecomp-v0.1.10-Windows-x64.zip) · [v0.1.10 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.10)
+**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.11/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.11/TXRZeroRecomp-v0.1.11-Windows-x64.zip) · [v0.1.11 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.11)
 
 Prepare a native runner from your own PlayStation 2 disc with [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp/tree/157e1781de61c1b338986a8f6350024838c048f1). The launcher, patches and tests build on the R: Racing Evolution and WRC projects. Keep the game, generated code, cache, logs and memory cards in ignored local storage.
+
+## Changes in v0.1.11
+
+[Release files](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.11)
+
+Windows setup now recognizes an existing dashboard fix after the widescreen update. This fixes a repeated patch failure when upgrading an existing installation. Run setup again in the original folder. There is no need to delete your saves.
+
+Open **F1 → Change keys → Gamepad buttons** to swap any two face buttons, shoulder buttons or stick clicks. The layout is saved across restarts. The quick menu keeps its original controls so you can always undo a swap. Classic and Racing Triggers both support the new layout. Analog pressure now rounds to the nearest byte.
+
+Windows setup now recovers from interrupted extraction of the runtime sources.
 
 ## Changes in v0.1.10
 

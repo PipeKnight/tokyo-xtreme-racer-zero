@@ -1,8 +1,16 @@
 # Tokyo Xtreme Racer Zero
 
-**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.11/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.11/TXRZeroRecomp-v0.1.11-Windows-x64.zip) · [v0.1.11 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.11)
+**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.12/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.12/TXRZeroRecomp-v0.1.12-Windows-x64.zip) · [v0.1.12 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.12)
 
 Prepare a native runner from your own PlayStation 2 disc with [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp/tree/157e1781de61c1b338986a8f6350024838c048f1). The launcher, patches and tests build on the R: Racing Evolution and WRC projects. Keep the game, generated code, cache, logs and memory cards in ignored local storage.
+
+## Changes in v0.1.12
+
+[Release files](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.12)
+
+Press **F10** in the game window to sign in to RetroAchievements in Casual mode. **Shift+F10** signs out. Use an in-game memory card to continue. Loading a save state disables achievements until restart. The client is optional and requires a recognized disc and an active set. [Setup and limitations](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/blob/v0.1.12/docs/retroachievements.md).
+
+Low Spec and state restores now finish mipmap shader compilation before the first frame to avoid an in-race stall. Startup can take longer.
 
 ## Changes in v0.1.11
 
@@ -317,4 +325,4 @@ The Back + LB and Back + RB shortcuts still use the physical shoulders for L2 an
 
 Setup checks the pinned backend archive before unpacking it in a temporary directory. If Windows tar fails, setup retries with .NET. A previously interrupted backend missing required files is moved aside as `incomplete-*` in the same setup folder once the replacement is ready. This recovery leaves your game image and saves in place.
 
-[RetroAchievements sign-in and race startup in source builds](docs/retroachievements.md)
+[RetroAchievements sign-in and race startup](docs/retroachievements.md)

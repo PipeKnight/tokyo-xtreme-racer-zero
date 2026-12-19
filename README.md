@@ -1,8 +1,14 @@
 # Tokyo Xtreme Racer Zero
 
-**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.12/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.12/TXRZeroRecomp-v0.1.12-Windows-x64.zip) · [v0.1.12 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.12)
+**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.13/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.13/TXRZeroRecomp-v0.1.13-Windows-x64.zip) · [v0.1.13 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.13)
 
 Prepare a native runner from your own PlayStation 2 disc with [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp/tree/157e1781de61c1b338986a8f6350024838c048f1). The launcher, patches and tests build on the R: Racing Evolution and WRC projects. Keep the game, generated code, cache, logs and memory cards in ignored local storage.
+
+## Changes in v0.1.13
+
+[Release files](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.13)
+
+Windows setup and direct play now restore a missing libwinpthread-1.dll from the local toolchain for runners built with RetroAchievements. The repair retries brief file locks. Diagnostic logs capture graphics stalls and audio interruptions. Keep your existing data folder and saves when updating.
 
 ## Changes in v0.1.12
 

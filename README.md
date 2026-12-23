@@ -1,8 +1,14 @@
 # Tokyo Xtreme Racer Zero
 
-**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.16/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.16/TXRZeroRecomp-v0.1.16-Windows-x64.zip) · [v0.1.16 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.16)
+**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.17/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v0.1.17/TXRZeroRecomp-v0.1.17-Windows-x64.zip) · [v0.1.17 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.17)
 
 Prepare a native runner from your own PlayStation 2 disc with [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp/tree/157e1781de61c1b338986a8f6350024838c048f1). The launcher, patches and tests build on the R: Racing Evolution and WRC projects. Keep the game, generated code, cache, logs and memory cards in ignored local storage.
+
+## Changes in v0.1.17
+
+[Release files](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v0.1.17)
+
+The runtime now handles common linear transfers and repeated row fills more efficiently. New optional audio diagnostics distinguish inactive voices from voices running at zero register volume. These changes do not guarantee higher frame rates.
 
 ## Changes in v0.1.16
 

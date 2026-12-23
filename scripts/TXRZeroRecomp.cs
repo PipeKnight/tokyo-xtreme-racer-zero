@@ -17,7 +17,7 @@ using System.Windows.Forms;
 
 internal static class TXRZeroRecomp
 {
-    internal const string Version = "0.1.16";
+    internal const string Version = "0.1.17";
     private const string Backend = "ps2-native-recomp-157e1781de61c1b338986a8f6350024838c048f1.zip";
     private const string Help =
         "Tokyo Xtreme Racer Zero Recomp\n\n" +

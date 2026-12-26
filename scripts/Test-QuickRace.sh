@@ -17,21 +17,25 @@ fi
 disc=$(realpath -- "$1")
 data=$(realpath -- "$2")
 output=${3:-"$data/qa/quick-race-$(date +%Y%m%d-%H%M%S)"}
+# Select the build the way AppRun does: its pinned revisions, the slot of this disc, then the ready marker.
+support=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+revision=$(sed -n 's/^revision=//p' "$support/AppRun")
+runner_revision=$(sed -n 's/^runner_revision=//p' "$support/AppRun")
+[[ -n $revision && -n $runner_revision ]] || fail 'Unable to read the revisions in AppRun.'
+backend="$data/cache/setup/linux-ps2-native-recomp-$revision-$runner_revision"
+prepare='Run --prepare with this disc and the AppRun of the same version first.'
+[[ -f $backend/scripts/disc.py ]] || fail "No matching build in $data. $prepare"
+identity=$(python3 -B -I "$support/Inspect-Disc.py" "$backend" "$disc")
+read -r serial slot < <(python3 -c 'import json,sys; v=json.load(sys.stdin); print(v["serial"], v["runner_slot"])' <<<"$identity")
+[[ $serial == SLUS-20189 ]] || fail "This route needs the US disc (SLUS-20189). This one is $serial."
+runner="$backend/build/native-$slot/ps2run"
+ready="$backend/build/native-$slot/.txrz-ready"
+[[ -x $runner && -f $ready && $(<"$ready") == "$runner_revision" ]] || fail "The build for $serial is not ready. $prepare"
+compiler=${CXX:-$(command -v clang++ || true)}
+[[ -n $compiler ]] || fail 'Set CXX to a clang++ compiler.'
 mkdir -p -- "$output"
 output=$(realpath -- "$output")
 [[ -z $(ls -A -- "$output") ]] || fail "$output is not empty."
-
-shopt -s nullglob
-runners=("$data"/cache/setup/linux-ps2-native-recomp-*/build/native-txrz-slus-20189-*/ps2run)
-shopt -u nullglob
-((${#runners[@]})) || fail 'No prepared SLUS-20189 runner. Run AppRun --prepare with the US disc first.'
-# An update can leave older runners behind. Use the newest build.
-runner=${runners[0]}
-for candidate in "${runners[@]}"; do
-    if [[ $candidate -nt $runner ]]; then runner=$candidate; fi
-done
-compiler=${CXX:-$(command -v clang++ || true)}
-[[ -n $compiler ]] || fail 'Set CXX to a clang++ compiler.'
 
 presses=(
     # Skip the opening, continue without a formatted card and pass the title.

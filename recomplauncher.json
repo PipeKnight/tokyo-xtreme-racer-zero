@@ -22,6 +22,7 @@
     }
   ],
   "start": {
+    "opens": "game",
     "program": [
       "TXRZeroRecomp-Windows-x64.exe",
       "TXRZeroRecomp-Linux-x64.AppImage"

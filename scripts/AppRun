@@ -4,7 +4,7 @@ set -euo pipefail
 install=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 support="$install/support"
 version=$(<"$support/version.txt")
-revision=6753caa7e348e86d3a47f1337602522bc476d17e
+revision=ead305f033643cf9d3239cf90acc2fb676a5052e
 export PS2_GS_PCSX2=0
 export PS2_TXRZ_HUD=${PS2_TXRZ_HUD:-1}
 runner_revision=txrz-24
@@ -89,7 +89,7 @@ data=$(realpath -- "$data")
 setup=${setup:-"$data/cache/setup"}
 mkdir -p -- "$setup"
 setup=$(realpath -- "$setup")
-backend="$setup/linux-ps2-native-recomp-$revision-bd101d5194b7-$runner_revision"
+backend="$setup/linux-ps2-native-recomp-$revision-7ae187fe1007-$runner_revision"
 
 exec 9>"$setup/.txrz-linux.lock"
 flock 9
@@ -104,7 +104,7 @@ if [[ ! -x "$backend/scripts/port.sh" ]]; then
     [[ $direct == 0 ]] || fail 3 'Run --prepare with this disc before using --direct.'
     if [[ $mode == prepare ]]; then echo 'progress 0.05 Preparing the local tools'; fi
     staging=$(mktemp -d -- "$setup/.txrz-stage.XXXXXXXX")
-    printf '%s  %s\n' bd101d5194b7cfc75a84009702b4eb60437593bdf1d872bad23d721d8c75fa0b "$support/backend.zip" | sha256sum --check --status
+    printf '%s  %s\n' 7ae187fe1007b88157b5d237fa731dac2e227aea264ced19e8234018f4e21193 "$support/backend.zip" | sha256sum --check --status
     unzip -q "$support/backend.zip" -d "$staging"
     mv -T -- "$staging/ps2-native-recomp-$revision" "$backend"
     rmdir -- "$staging"

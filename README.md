@@ -305,7 +305,7 @@ Windows x64, NVIDIA RTX 4070, headless Vulkan, 1×. These checks cover the suppl
 - The setup route uses a disposable card and reaches the showroom. This game used statically compiled EE code up to that point. The cache manifest can declare static EE only when live translation was monitored and no missing EE code was reported. VU libraries are required. The cold run published two VU libraries and a repeat reused the manifest. Two cold setups under different background loads took over five minutes and 175 seconds respectively. These runs do not isolate the effect of worker priority.
 - The game loads a USB force feedback driver. This does not establish that it sends racing forces to the wheel.
 - After driving on C1, Quest saved to a dedicated test card. A new process with a copy of that card and no snapshot restored the red TYPE-ST205 on day 2 with $160. The Russian program reached the localized showroom.
-- Pending game checks include winning a battle, Quick Race and replay.
+- Pending game checks include winning a battle. [Quick Race and replay](#quick-race-and-replay-on-linux) were checked later on Linux.
 
 Setup and unattended captures now start up to two VU compiler jobs at normal priority. Raising the priority of a compiler wrapper after launch can leave its child processes at low priority. Interactive play keeps the backend defaults.
 
@@ -334,6 +334,20 @@ Run `.\scripts\Test-Route.ps1 -Disc $disc -Battle` after preparation. Keep the E
 Review frames 14400, 15640 and 16800 for the opponent, prize and day summary. Check frame 4810 in the reload folder for the restored statistics. The English check at 1× and 2× rejects a day 2 garage with no battle. Check the money, mileage and speeds visually. The reload also requires nonzero page reads, zero writes and a byte-identical card.
 
 On Windows x64 with Vulkan, the English SLES-50115 route completed 23,830 frames and a 5,200-frame reboot at 1× cold and 2× with setup. Both recorded one loss, $20 earned, a $180 balance on day 2, 98 km/h maximum speed, 71 km/h battle speed and 1 km total mileage. Each reboot read 361 pages and wrote none. Both runs reported zero blocking EE translations. The different cache states preclude a performance comparison.
+
+### Quick Race and replay on Linux
+
+After `AppRun --prepare`, run the following from a checkout of this repository. `DATA_DIR` is the folder given to `--data-dir`.
+
+~~~bash
+scripts/Test-QuickRace.sh "/path/to/game.iso" DATA_DIR
+~~~
+
+The script needs the US disc (SLUS-20189) because the button timings are for that edition. It plays without a window in a fresh folder with its own test card and compiler caches. It buys the TYPE-ST205, enters Quick Race on C1 Inner, accelerates without steering until the battle ends, then chooses Replay. It checks for a clean stop at frame 9,030 and 16 capture files.
+
+Review frames 6000 to 6600 for the battle, 6900 for the result, 7900 to 8500 for the replay and 9000 for the return to the result menu. The battle ends in a draw, so this does not test winning.
+
+On Ubuntu 26.04 with a Radeon 880M (RADV, Mesa 26.2.4), v0.1.19 completed the route twice from cold caches at 1×. All 16 captures matched byte for byte. This run does not measure frame rate, sound or a physical controller.
 
 ### Shared setup and short captures
 

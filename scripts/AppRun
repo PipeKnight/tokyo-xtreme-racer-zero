@@ -4,7 +4,9 @@ set -euo pipefail
 install=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 support="$install/support"
 version=$(<"$support/version.txt")
-revision=157e1781de61c1b338986a8f6350024838c048f1
+revision=e5728d994ca47bf59c842d82a982723facb08b56
+export PS2_GS_PCSX2=0
+export PS2_TXRZ_HUD=${PS2_TXRZ_HUD:-1}
 runner_revision=txrz-24
 
 fail() { local code=$1; shift; printf '%s\n' "$*" >&2; exit "$code"; }
@@ -87,7 +89,7 @@ data=$(realpath -- "$data")
 setup=${setup:-"$data/cache/setup"}
 mkdir -p -- "$setup"
 setup=$(realpath -- "$setup")
-backend="$setup/linux-ps2-native-recomp-$revision-$runner_revision"
+backend="$setup/linux-ps2-native-recomp-$revision-ad3ec54de896-$runner_revision"
 
 exec 9>"$setup/.txrz-linux.lock"
 flock 9
@@ -102,15 +104,8 @@ if [[ ! -x "$backend/scripts/port.sh" ]]; then
     [[ $direct == 0 ]] || fail 3 'Run --prepare with this disc before using --direct.'
     if [[ $mode == prepare ]]; then echo 'progress 0.05 Preparing the local tools'; fi
     staging=$(mktemp -d -- "$setup/.txrz-stage.XXXXXXXX")
+    printf '%s  %s\n' ad3ec54de89651bbd0484905deccb9a2842a5dafe6aaa002720d1189d56a4732 "$support/backend.zip" | sha256sum --check --status
     unzip -q "$support/backend.zip" -d "$staging"
-    # Apply the Windows patch sequence to a fresh tree before exposing it.
-    while IFS= read -r patch; do
-        GIT_CEILING_DIRECTORIES="$staging" git -C "$staging/ps2-native-recomp-$revision" \
-            apply --no-index --whitespace=nowarn "$support/patches/$patch" || {
-            printf 'Could not apply %s\n' "$patch" >&2
-            exit 3
-        }
-    done < "$support/BackendPatches.txt"
     mv -T -- "$staging/ps2-native-recomp-$revision" "$backend"
     rmdir -- "$staging"
 fi

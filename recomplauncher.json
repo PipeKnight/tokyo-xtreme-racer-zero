@@ -25,7 +25,8 @@
     "opens": "game",
     "program": [
       "TXRZeroRecomp-Windows-x64.exe",
-      "TXRZeroRecomp-Linux-x64.AppImage"
+      "TXRZeroRecomp-Linux-x64.AppImage",
+      "TXRZeroRecomp.app"
     ],
     "args": [
       "--disc",
@@ -40,7 +41,8 @@
   "prepare": {
     "program": [
       "TXRZeroRecomp-Windows-x64.exe",
-      "TXRZeroRecomp-Linux-x64.AppImage"
+      "TXRZeroRecomp-Linux-x64.AppImage",
+      "TXRZeroRecomp.app"
     ],
     "args": [
       "--prepare",

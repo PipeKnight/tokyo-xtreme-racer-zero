@@ -11,7 +11,7 @@ SDK = runpy.run_path(str(ROOT / "scripts/ps2nr_sdk.py"))
 
 
 @unittest.skipUnless(os.environ.get("PIPEKNIGHT_PS2_SOURCE") or
-                     (ROOT.parent / "ps2-native-recomp/.git").exists(), "Requires the ps2nr SDK checkout")
+                     (ROOT.parent / "ps2nr/.git").exists(), "Requires the ps2nr SDK checkout")
 class HudUpgrade(unittest.TestCase):
     def test_require_all_three_blocks_in_order(self):
         patch = ROOT / "patches/ps2-native-recomp-txrz-hud.patch"

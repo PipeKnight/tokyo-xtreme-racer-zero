@@ -6,9 +6,11 @@ Prepare a native runner from your own PlayStation 2 disc with [ps2-native-recomp
 
 ## Changes in v1.0.2
 
+On Windows, if Direct3D 12 falls back to the older FXC shader compiler, startup now skips shaders for unused resolutions. The first manual switch to a different scale can take longer. Auto keeps its fast return to 1×. DXC, Vulkan and Metal keep their existing behavior.
+
 [Release files](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.2)
 
-**The game starts from RecompLauncher on every Windows PC.** On some it stopped after a finished setup with "Windows direct launch failed. [WinError 50] The request is not supported". The launcher handed on an input that Windows refuses to pass to another program. The game does not use it any more.
+**Windows launch from RecompLauncher.** On some it stopped after a finished setup with "Windows direct launch failed. [WinError 50] The request is not supported". The launcher handed on an input that Windows refuses to pass to another program. The game does not use it any more.
 
 **An interrupted setup now recovers.** If setup was closed while it unpacked the graphics library, half of the library stayed behind. Every later setup took it for complete, and the game could not be built. Setup now unpacks each library into a temporary folder and moves it into place only when it is complete. It also replaces a half-unpacked library that an earlier version left behind. I tested this on a real Windows with my Tokyo Xtreme Racer Drift 2 port, which has the same setup.
 

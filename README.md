@@ -4,13 +4,17 @@
 
 Prepare a native runner from your own PlayStation 2 disc with [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp/tree/157e1781de61c1b338986a8f6350024838c048f1). The launcher, patches and tests build on the R: Racing Evolution and WRC projects. Keep the game, generated code, cache, logs and memory cards in ignored local storage.
 
-## Changes in v1.0.2
+## Changes after v1.0.2
+
+The next version brings this; the published v1.0.2 does not have it.
 
 On Windows, if Direct3D 12 falls back to the older FXC shader compiler, startup now skips shaders for unused resolutions. The first manual switch to a different scale can take longer. Auto keeps its fast return to 1×. DXC, Vulkan and Metal keep their existing behavior.
 
+## Changes in v1.0.2
+
 [Release files](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.2)
 
-**Windows launch from RecompLauncher.** On some it stopped after a finished setup with "Windows direct launch failed. [WinError 50] The request is not supported". The launcher handed on an input that Windows refuses to pass to another program. The game does not use it any more.
+**The game starts from RecompLauncher on every Windows PC.** On some it stopped after a finished setup with "Windows direct launch failed. [WinError 50] The request is not supported". The mistake was in this program, not in RecompLauncher: it closed its console and still handed on the input of it, which Windows can refuse. The game does not use that input any more.
 
 **An interrupted setup now recovers.** If setup was closed while it unpacked the graphics library, half of the library stayed behind. Every later setup took it for complete, and the game could not be built. Setup now unpacks each library into a temporary folder and moves it into place only when it is complete. It also replaces a half-unpacked library that an earlier version left behind. I tested this on a real Windows with my Tokyo Xtreme Racer Drift 2 port, which has the same setup.
 
@@ -464,6 +468,23 @@ Published on 27 December 2026 from `2d4deba`, built in [run 52002305143](https:/
 - [x] The finished EXE under Wine: its files, its disc check with the right disc and a wrong one, and no console window beside a stand-in for the game.
 - [ ] The whole setup and the game on a real Windows PC, a Steam Deck and a Mac.
 - [ ] Whether the pauses after a save are shorter in this game.
+
+### Release v1.0.2
+
+Published on 29 December 2026 from `dc41131`. The commits after it are not part of this version.
+
+Checked with the finished files and the European disc `SLES-50115`, on Linux with an NVIDIA card:
+
+- [x] Checksums, and the contents of all packages against the commit.
+- [x] The update from v1.0.1: memory card and keys stayed as they were, and a quick save from v1.0.1 still loads.
+- [x] The whole setup, a start, the preparation of the graphics card and all 34 choices of the launcher settings.
+- [x] One battle against a rival up to the result: 340 of 340 pictures and the sound are the same as in v1.0.1. The program lost the battle.
+- [x] The save in the game (136 of 136 pictures) and a restart with it (104 of 104), the sound is the same too.
+- [x] The finished EXE under Wine: its files, its disc check with the right disc and a wrong one, and the begin of the setup. A stand-in took the place of the game.
+- [x] The start with an input as broken as on the affected PCs, on Windows on GitHub. A small program stood in for the game.
+- [ ] The whole setup and the game on a real Windows PC, a Steam Deck and a Mac.
+- [ ] The American disc `SLUS-20189`.
+- [ ] AMD and Intel graphics cards, real controllers and wheels.
 
 ### Launcher Features in RecompLauncher
 

@@ -5,14 +5,32 @@
 Keep a local checkout of `PipeKnight/ps2nr` beside this repository or set
 `PIPEKNIGHT_PS2_SOURCE` to its path. Git and Python 3.10+ are required to export the SDK.
 Run `python scripts/ps2nr_sdk.py local/backend.zip` to create and check the archive for this game.
-The helper pins `66b45270e204a3ab83f134ead6c286b1915c12f9` and verifies SHA-256. The SDK includes the game profile;
+The helper pins `4814ac0986bfa44f2387a50639f03c59c9d61b11` and verifies SHA-256. The SDK includes the game profile;
 skip the historical patch series. Original PS2 runtime by exoteric33 and contributors,
 adapted for this game by PipeKnight. Earlier release and gameplay notes refer to their
 respective builds.
 
-**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v1.0.0/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v1.0.0/TXRZeroRecomp-v1.0.0-Windows-x64.zip) · [v1.0.0 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.0)
+**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v1.0.2/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v1.0.2/TXRZeroRecomp-v1.0.2-Windows-x64.zip) · [v1.0.2 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.2)
 
 Prepare a native runner from your own PlayStation 2 disc with [PipeKnight/ps2nr](https://github.com/PipeKnight/ps2nr). The launcher, patches and tests build on the R: Racing Evolution and WRC projects. Keep the game, generated code, cache, logs and memory cards in ignored local storage.
+
+## Changes in v1.0.2
+
+[Release files](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.2)
+
+**On Linux with an NVIDIA card,** the game could suddenly drop to a few pictures a second and stay there until you closed it. It could also happen during setup, which then gave up preparing the opening. The game now notices this within a fraction of a second and goes on at its normal speed. This fix comes from my Battle Gear 3 port.
+
+**Setup on a slow PC** no longer stops preparing the opening while the game is still getting on. If the time is not enough after all, setup finishes, and the last line now says so on Windows too. The game then compiles that part while you play.
+
+Setup builds the game once more after this update, so keep the disc image at hand. Your memory card, keys and settings stay.
+
+## Changes in v1.0.1
+
+[Release files](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.1)
+
+On Apple Silicon, the new macOS ZIP puts the RecompLauncher profile next to the app. It tells the launcher which app to open for setup and play, so it can find the memory cards in the managed data folder. The DMG remains available for standalone installs. Existing save filenames and locations are unchanged.
+
+This build also updates how the recompiler handles VU0 arithmetic flags at the end of a block.
 
 ## Changes in v1.0.0
 
@@ -356,7 +374,7 @@ Windows x64, NVIDIA RTX 4070, headless Vulkan, 1×. These checks cover the suppl
 - The setup route uses a disposable card and reaches the showroom. This game used statically compiled EE code up to that point. The cache manifest can declare static EE only when live translation was monitored and no missing EE code was reported. VU libraries are required. The cold run published two VU libraries and a repeat reused the manifest. Two cold setups under different background loads took over five minutes and 175 seconds respectively. These runs do not isolate the effect of worker priority.
 - The game loads a USB force feedback driver. This does not establish that it sends racing forces to the wheel.
 - After driving on C1, Quest saved to a dedicated test card. A new process with a copy of that card and no snapshot restored the red TYPE-ST205 on day 2 with $160. The Russian program reached the localized showroom.
-- Pending game checks include winning a battle, Quick Race and replay.
+- Pending game checks include winning a battle. [Quick Race and replay](#quick-race-and-replay-on-linux) were checked later on Linux.
 
 Setup and unattended captures now start up to two VU compiler jobs at normal priority. Raising the priority of a compiler wrapper after launch can leave its child processes at low priority. Interactive play keeps the backend defaults.
 
@@ -385,6 +403,22 @@ Run `.\scripts\Test-Route.ps1 -Disc $disc -Battle` after preparation. Keep the E
 Review frames 14400, 15640 and 16800 for the opponent, prize and day summary. Check frame 4810 in the reload folder for the restored statistics. The English check at 1× and 2× rejects a day 2 garage with no battle. Check the money, mileage and speeds visually. The reload also requires nonzero page reads, zero writes and a byte-identical card.
 
 On Windows x64 with Vulkan, the English SLES-50115 route completed 23,830 frames and a 5,200-frame reboot at 1× cold and 2× with setup. Both recorded one loss, $20 earned, a $180 balance on day 2, 98 km/h maximum speed, 71 km/h battle speed and 1 km total mileage. Each reboot read 361 pages and wrote none. Both runs reported zero blocking EE translations. The different cache states preclude a performance comparison.
+
+### Quick Race and replay on Linux
+
+[AntAir267’s Quick Race test](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/pull/3) uses the SDK checksum from `AppRun` to find the ps2nr build. The driving inputs are unchanged.
+
+After `AppRun --prepare`, run the following from a checkout of this repository. `DATA_DIR` is the folder given to `--data-dir`.
+
+~~~bash
+scripts/Test-QuickRace.sh "/path/to/game.iso" DATA_DIR
+~~~
+
+The script needs the US disc (SLUS-20189) because the button timings are for that edition. It plays without a window in a fresh folder with its own test card and compiler caches. It buys the TYPE-ST205, enters Quick Race on C1 Inner, accelerates without steering until the battle ends, then chooses Replay. It checks for a clean stop at frame 9,030 and 16 capture files.
+
+Review frames 6000 to 6600 for the battle, 6900 for the result, 7900 to 8500 for the replay and 9000 for the return to the result menu. The battle ends in a draw, so this does not test winning.
+
+On Ubuntu 26.04 with a Radeon 880M (RADV, Mesa 26.2.4), v0.1.19 completed the route twice from cold caches at 1×. All 16 captures matched byte for byte. This run does not measure frame rate, sound or a physical controller.
 
 ### Shared setup and short captures
 

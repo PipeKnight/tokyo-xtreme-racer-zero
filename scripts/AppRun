@@ -4,7 +4,7 @@ set -euo pipefail
 install=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 support="$install/support"
 version=$(<"$support/version.txt")
-revision=4814ac0986bfa44f2387a50639f03c59c9d61b11
+revision=7cb669f36bd63a55b5c3d649d981c52817b983ee
 export PS2_GS_PCSX2=0
 export PS2_TXRZ_HUD=${PS2_TXRZ_HUD:-1}
 runner_revision=txrz-30
@@ -92,7 +92,7 @@ data=$(realpath -- "$data")
 setup=${setup:-"$data/cache/setup"}
 mkdir -p -- "$setup"
 setup=$(realpath -- "$setup")
-backend="$setup/linux-ps2-native-recomp-$revision-46a1d558c123-$runner_revision"
+backend="$setup/linux-ps2-native-recomp-$revision-fd99c863d676-$runner_revision"
 
 exec 9>"$setup/.txrz-linux.lock"
 flock 9
@@ -109,7 +109,7 @@ if [[ ! -x "$backend/scripts/port.sh" ]]; then
     (
         staging=$(mktemp -d -- "$setup/.txrz-stage.XXXXXXXX")
         trap '[[ -z $staging ]] || rm -rf -- "$staging"' EXIT
-        printf '%s  %s\n' 46a1d558c12315e7606e313f3b1dddb57eae1958b9a757955e215fef3adfd41e "$support/backend.zip" | sha256sum --check --status
+        printf '%s  %s\n' fd99c863d6760aad52057a785982618532144735eabf3406bb0d7b11a82bba26 "$support/backend.zip" | sha256sum --check --status
         unzip -q "$support/backend.zip" -d "$staging"
         mv -T -- "$staging/ps2-native-recomp-$revision" "$backend"
         rmdir -- "$staging"

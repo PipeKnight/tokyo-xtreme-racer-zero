@@ -334,7 +334,15 @@ try {
     }
     if ($Widescreen -or $WideCamera) { $runnerArgs += '--widescreen' }
     $runnerArgs += if ($identity.video -eq 'PAL') { '--pal' } else { '--ntsc' }
-    if (!$NoSave) { $runnerArgs += '--memcard', (Join-Path $player ("txrz-" + $identity.serial.ToLowerInvariant() + '.ps2')) }
+    if (!$NoSave) {
+        # The running game holds this lock. A second game would get no memory card and could not save.
+        $card = Join-Path $player ("txrz-" + $identity.serial.ToLowerInvariant() + '.ps2')
+        try {
+            [IO.File]::Open("$card.lock", 'Open', 'ReadWrite', 'ReadWrite').Dispose()
+        } catch [IO.FileNotFoundException], [IO.DirectoryNotFoundException] {
+        } catch [IO.IOException] { throw 'The game is already running. Close it before you start it again.' }
+        $runnerArgs += '--memcard', $card
+    }
     if ($FrameLimit) { $runnerArgs += '--frames', $FrameLimit.ToString() }
     if ($TestClock) { $runnerArgs += '--rtc', $TestClock.ToString() }
     if ($CaptureFrame) {

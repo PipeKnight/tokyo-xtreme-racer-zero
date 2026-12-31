@@ -512,6 +512,24 @@ Checked with the finished files and the European disc `SLES-50115`, on Linux wit
 - [ ] The American disc `SLUS-20189`.
 - [ ] AMD and Intel graphics cards, real controllers and wheels.
 
+### Release v1.0.3
+
+Published on 31 December 2026 from `0fc62d6`, built in [run 52646149328](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/actions/runs/52646149328). The commits after it are not part of this version.
+
+Checked with the finished files and the European disc `SLES-50115`, on Linux with an NVIDIA card:
+
+- [x] Checksums, and the contents of all packages against the commit.
+- [x] The update from v1.0.2: it builds the game anew. Memory card and keys stayed as they were, a quick save from v1.0.2 still loads, and 4 of 4 pictures are the same as in v1.0.2.
+- [x] The sound of a scripted run of 65 seconds: byte for byte the same as in v1.0.2.
+- [x] The preparation of the graphics card in the setup, with an empty cache and again with a full one.
+- [x] A second start while the game runs: it is refused, the first game goes on and its memory card stays as it was.
+- [x] The finished EXE under Wine: its version, its disc check with the right disc and a wrong one, and the begin of the setup. A stand-in took the place of the game.
+- [x] The finished EXE, marked as a file from a browser, on Windows on GitHub with a made-up disc: the setup installs its tools. It ended before the compiler, because the site of one tool (BusyBox) did not answer GitHub's machine.
+- [ ] A battle and the choices of the launcher settings. They were checked in v1.0.2, and one line of the renderer's picture cache is the only change to the game since.
+- [ ] The shorter start with Direct3D 12 and the older FXC shader compiler. It needs Windows.
+- [ ] The whole setup and the game on a real Windows PC, a Steam Deck and a Mac.
+- [ ] AMD and Intel graphics cards, real controllers and wheels.
+
 ### Launcher Features in RecompLauncher
 
 RecompLauncher counts four features since December 2026. Results out of six in older notes use the previous scale.

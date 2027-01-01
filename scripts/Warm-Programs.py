@@ -118,7 +118,9 @@ def run(args, work, log, settings, look):
     """Two pictures on the processor, then the runner waits for its compilers. Returns the log."""
     env = {name: value for name, value in os.environ.items()
            if not name.upper().startswith(("PS2_", "SDL_")) or name.upper() == "PS2_DVD_READER"}
-    env.update(PS2_VU_LIVE=str(args.cache / "vu"), PS2_VU_CXX=str(args.compiler), PS2_EE_CXX=str(args.compiler), PS2_EE_LIVE="0",
+    env.update(PS2_VU_LIVE=str(args.cache / "vu"), PS2_VU_CXX=str(args.compiler), PS2_EE_CXX=str(args.compiler),
+               # Some games cannot even start without the live translation. Same folder as for playing, so nothing is made twice.
+               PS2_EE_LIVE=str(args.cache / "ee"), PS2_EE_LIVE_REPEATED_INTERPRET="1",
                PS2_GS="soft", PS2_THREADS="0", PS2_VU_LIVE_DRAIN="1", TEMP=str(work), TMP=str(work), TMPDIR=str(work))
     env.update(settings)
     command = [str(args.runner), "--disc", str(args.disc), "--game-dir", str(work), "--no-record",
@@ -177,7 +179,7 @@ def warm(args):
     # One attempt that failed or was cut off must not hold up every start of the game. Only a new setup tries again.
     tried = args.cache / TRIED
     if not args.progress and tried.is_file() and tried.read_text(encoding="utf-8", errors="replace") == checked:
-        print("The vector programs were not all prepared last time. The game compiles the rest while it runs. A new setup tries again.", flush=True)
+        print("Some vector programs are left from the setup. The game compiles them while it runs. Running the setup again prepares them.", flush=True)
         return
     tried.write_text(checked, encoding="utf-8")
 
@@ -234,11 +236,17 @@ def main():
     parser.add_argument("--minutes", type=float, default=45)
     parser.add_argument("--progress", action="store_true")
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # so that the runner and its compilers end too
+    args = parser.parse_args()
     try:
-        warm(parser.parse_args())
+        warm(args)
     except (OSError, UnicodeError, subprocess.SubprocessError) as error:
-        print(f"The vector programs were not all prepared. The game compiles the rest while it runs. {error}", file=sys.stderr)
-        return 1
+        # Nothing the player has to act on. The reason stays in the log for a report.
+        print("Some vector programs are left. The game compiles them while it runs.", flush=True)
+        try:
+            with (args.cache / "easy-setup-programs.log").open("a", encoding="utf-8") as log:
+                log.write(f"\n[setup] {type(error).__name__}: {error}\n")
+        except OSError:
+            pass
     return 0
 
 

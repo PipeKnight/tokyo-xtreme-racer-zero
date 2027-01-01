@@ -538,6 +538,20 @@ Checked with the finished files and the European disc `SLES-50115`, on Linux wit
 - [ ] The whole setup and the game on a real Windows PC, a Steam Deck and a Mac.
 - [ ] AMD and Intel graphics cards, real controllers and wheels.
 
+### Checks for v1.0.4
+
+Checked on 1 January 2027 on Linux x64 with the European disc SLES-50115, on a server with an NVIDIA RTX 4000 SFF Ada.
+
+- Setup from an empty folder and over the public v1.0.3. The memory card stayed as it was. Setup stopped in the middle of the new step left nothing running, and the next setup finished it: 127 vector programs, no place left out.
+- The recorded evening, 23,800 pictures from the title screen through a battle to saving the game: every 50th picture (476) and the whole sound are identical to the public v1.0.3. v1.0.3 had to compile programs 23 times on the way, v1.0.4 not once.
+- With the image read beside the game the same evening ran to the end as well. The game chose another number plate and another rival, because a read arrived a moment later and the game draws these by lot.
+- Slow disk, 4,500 pictures, each read after 3 seconds of rest delayed by 1.5 seconds. Before: 16 stalls, each about 1.47 seconds without a new picture, 20.6 seconds without sound. After: the longest pause was 99 ms and the sound never stopped.
+- Pictures of the real window at 4x and 6x, in the menus and in a battle, without and with the new settings. While driving, two pictures in a row fit together half a line apart: the difference at the edges falls from about 45 to about 5 steps of 255. In the menus the thin white lines get a slightly softer edge, because the game draws those at the same height every time.
+- 6x with a simulated lack of graphics memory: the resolution stays, and both pictures are mixed everywhere as before.
+- F1 with real keys, closing the game while it compiles, and the tests of the engine.
+
+Not checked: the American, Japanese and demo discs with the new step, a real hard disk that wakes up, and the speed of the clearer picture on a weak graphics card.
+
 ### Launcher Features in RecompLauncher
 
 RecompLauncher counts four features since December 2026. Results out of six in older notes use the previous scale.

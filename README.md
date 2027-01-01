@@ -4,6 +4,16 @@
 
 Prepare a native runner from your own PlayStation 2 disc with [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp/tree/157e1781de61c1b338986a8f6350024838c048f1). The launcher, patches and tests build on the R: Racing Evolution and WRC projects. Keep the game, generated code, cache, logs and memory cards in ignored local storage.
 
+## Changes in v1.0.5
+
+**Setup prepares more of the game's graphics programs.** v1.0.4 compiled 127 of them before the first race on the European disc. The search now also finds those that start in other ways, 156 in all, so there is less left to compile while you drive.
+
+**Auto keeps its higher resolution through the first minutes.** While programs are being compiled, the game is slow for another reason than the graphics card. **Auto (2x to 1x)** took that for a slow card, went down to 1x and stayed there until you closed the game. Such moments no longer count.
+
+**Not tried: the American and the Japanese editions.** I do not have them, so this update was tested with the European disc.
+
+Setup builds the game once more after this update, so keep the disc image at hand. Your memory card, keys and settings stay.
+
 ## Changes in v1.0.4
 
 [Release files](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.4)

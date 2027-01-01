@@ -1,10 +1,12 @@
 # Tokyo Xtreme Racer Zero
 
-**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v1.0.4/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v1.0.4/TXRZeroRecomp-v1.0.4-Windows-x64.zip) · [v1.0.4 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.4)
+**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v1.0.5/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v1.0.5/TXRZeroRecomp-v1.0.5-Windows-x64.zip) · [v1.0.5 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.5)
 
 Prepare a native runner from your own PlayStation 2 disc with [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp/tree/157e1781de61c1b338986a8f6350024838c048f1). The launcher, patches and tests build on the R: Racing Evolution and WRC projects. Keep the game, generated code, cache, logs and memory cards in ignored local storage.
 
 ## Changes in v1.0.5
+
+[Release files](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.5)
 
 **Setup prepares more of the game's graphics programs.** v1.0.4 compiled 127 of them before the first race on the European disc. The search now also finds those that start in other ways, 156 in all, so there is less left to compile while you drive.
 
@@ -579,6 +581,27 @@ For the next version:
 
 - [ ] Where the road moves behind the thin line beside the speedometer, a few pixels of the line flicker. Without the new picture settings the whole line is double.
 - [ ] Read the disc image beside the game. So far a slow disk stops picture and sound for as long as a read takes, and the log names it. The first form was left out, because two of my other ports hung in their first film with it. This game did not hang in my tests. A safe form exists and is being tested in those ports.
+
+### Release v1.0.5
+
+Published on 1 January 2027 from `0e6d5b2`, built in [run 53144958972](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/actions/runs/53144958972). The commits after it are not part of this version.
+
+Checked with the finished files and the European disc `SLES-50115`, on Linux with an NVIDIA card (RTX 4000 SFF Ada):
+
+- [x] Checksums, and the contents of the Linux and macOS packages and of the EXE against the commit.
+- [x] Setup from an empty folder: 156 vector programs, no place left out. The update from the public v1.0.4: memory card and keys stayed as they were, and two starts after it.
+- [x] The recorded race and a restart with the saved card: all 580 compared pictures and the whole sound are identical to v1.0.4.
+- [x] Pictures of the real window at 4x and 6x, in a battle, without and with the new picture: they look as in v1.0.4.
+- [x] The same race with only the new search for graphics programs: nothing was left to compile on the way.
+- [x] Auto, in TOCA Race Driver 3 with the same change: from a cold start it stayed at 2x until the compiling was over, where the old version went down to 1x at once.
+- [x] All 34 choices of the launcher settings on the graphics card, a quick save from v1.0.4, the preparation of the graphics card, and a second start while the game runs: it is refused, and the first game goes on.
+- [x] F1 with real keys, the controller and wheel tests, and closing the game while it compiles: gone after 0.3 seconds on the graphics card, all compilers ended.
+- [x] The finished EXE under Wine: its version, its disc check with the right disc and a wrong one, and the begin of the setup. A stand-in took the place of the game.
+- [ ] The American disc `SLUS-20189`, the Japanese edition and the demo.
+- [ ] The speed of the clearer picture on a weak graphics card.
+- [ ] Where the road moves behind the thin line beside the speedometer, a few pixels of the line flicker, as in v1.0.4.
+- [ ] The whole setup and the game on a real Windows PC, a Steam Deck and a Mac.
+- [ ] AMD and Intel graphics cards, real controllers and wheels.
 
 ### Launcher Features in RecompLauncher
 

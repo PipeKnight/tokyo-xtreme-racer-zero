@@ -1,10 +1,12 @@
 # Tokyo Xtreme Racer Zero
 
-**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v1.0.2/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v1.0.2/TXRZeroRecomp-v1.0.2-Windows-x64.zip) · [v1.0.2 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.2)
+**[Download the Windows x64 EXE](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v1.0.4/TXRZeroRecomp-Windows-x64.exe)** · [Easy Setup ZIP](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/download/v1.0.4/TXRZeroRecomp-v1.0.4-Windows-x64.zip) · [v1.0.4 release notes](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.4)
 
 Prepare a native runner from your own PlayStation 2 disc with [ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp/tree/157e1781de61c1b338986a8f6350024838c048f1). The launcher, patches and tests build on the R: Racing Evolution and WRC projects. Keep the game, generated code, cache, logs and memory cards in ignored local storage.
 
 ## Changes in v1.0.4
+
+[Release files](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/releases/tag/v1.0.4)
 
 **No more compiling while you drive.** The game moves its graphics work through many small programs. Until now each one was compiled when the game first needed it, often in the middle of a race. Setup now finds all of them on your disc and compiles them beforehand, 127 on the European disc used for the tests. That takes one to two minutes more. In a recorded evening from the title screen through a battle to saving the game, none was left to compile.
 
@@ -540,19 +542,33 @@ Checked with the finished files and the European disc `SLES-50115`, on Linux wit
 - [ ] The whole setup and the game on a real Windows PC, a Steam Deck and a Mac.
 - [ ] AMD and Intel graphics cards, real controllers and wheels.
 
-### Checks for v1.0.4
+### Release v1.0.4
 
-Checked on 1 January 2027 on Linux x64 with the European disc SLES-50115, on a server with an NVIDIA RTX 4000 SFF Ada.
+Published on 1 January 2027 from `e135f91`, built in [run 53101285646](https://github.com/PipeKnight/tokyo-xtreme-racer-zero/actions/runs/53101285646). The commits after it are not part of this version.
 
-- Setup from an empty folder and over the public v1.0.3. The memory card stayed as it was. Setup stopped in the middle of the new step left nothing running, and the next setup finished it: 127 vector programs, no place left out.
-- The recorded evening, 23,800 pictures from the title screen through a battle to saving the game: every 50th picture (476) and the whole sound are identical to the public v1.0.3. v1.0.3 had to compile programs 23 times on the way, v1.0.4 not once.
-- Each preparation step cut off in the middle, then two ordinary starts and a new setup: both starts went straight into the game, and the setup finished the step.
-- Reading the disc image beside the game, so that a slow disk does not stop the picture, was tried and left out. Two other games of this series of ports hung in their first film with it. This game did not hang in my tests, but the part stays out until one safe form exists for all. A slow disk still stops the game for as long as a read takes, and the log now names it.
-- Pictures of the real window at 4x and 6x, in the menus and in a battle, without and with the new settings. While driving, two pictures in a row fit together half a line apart: the difference at the edges falls from about 45 to about 5 steps of 255. In the menus the thin white lines get a slightly softer edge, because the game draws those at the same height every time.
+Checked with the finished files and the European disc `SLES-50115`, on Linux with an NVIDIA card (RTX 4000 SFF Ada):
+
+- [x] Checksums, and the contents of the Linux and macOS packages and of the EXE against the commit.
+- [x] Setup from an empty folder: 127 vector programs, no place left out. The update from the public v1.0.3: memory card and keys stayed as they were.
+- [x] Both long preparation steps cut off in the middle, then two ordinary starts and a new setup: both starts went straight into the game, and the setup finished the step. Nothing went on running.
+- [x] The recorded evening from the title screen through a battle to saving the game, 23,800 pictures, and a restart with the saved card: all 580 compared pictures and the whole sound are identical to v1.0.3. In the run of 23,800 pictures v1.0.3 compiled vector programs 23 times on the way, this version not once.
+- [x] All 34 choices of the launcher settings on the graphics card, a quick save from v1.0.3, the sound, the preparation of the graphics card, and a second start while the game runs.
+- [x] F1 with real keys, the controller and wheel tests, and closing the game while it compiles: gone after 0.6 seconds, all compilers ended.
+- [x] Pictures of the real window at 4x and 6x, in the menus and in a battle, without and with the new settings. While driving, two pictures in a row fit together half a line apart: the difference at the edges falls from about 45 to about 5 steps of 255. In the menus the thin white lines get a slightly softer edge, because the game draws those at the same height every time.
+- [x] The finished EXE under Wine: its version, its disc check with the right disc and a wrong one, and the begin of the setup. A stand-in took the place of the game.
+- [x] The finished EXE, marked as a file from a browser, on Windows on GitHub with a made-up disc: the setup installs its tools and the compiler works.
+- [ ] The American disc `SLUS-20189`, the Japanese edition and the demo.
+- [ ] The whole setup and the game on a real Windows PC, a Steam Deck and a Mac.
+- [ ] The speed of the clearer picture on a weak graphics card, and AMD and Intel cards.
+
+Checked on an earlier build of this version:
+
 - 6x with a simulated lack of graphics memory: the resolution stays, and both pictures are mixed everywhere as before.
-- F1 with real keys, closing the game while it compiles, and the tests of the engine.
 
-Not checked: the American, Japanese and demo discs with the new step, a real hard disk that wakes up, and the speed of the clearer picture on a weak graphics card.
+For the next version:
+
+- [ ] Where the road moves behind the thin line beside the speedometer, a few pixels of the line flicker. Without the new picture settings the whole line is double.
+- [ ] Read the disc image beside the game. So far a slow disk stops picture and sound for as long as a read takes, and the log names it. The first form was left out, because two of my other ports hung in their first film with it. This game did not hang in my tests. A safe form exists and is being tested in those ports.
 
 ### Launcher Features in RecompLauncher
 

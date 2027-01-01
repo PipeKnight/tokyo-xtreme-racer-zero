@@ -20,6 +20,7 @@ import time
 from pathlib import Path
 
 MARKER = ".easy-setup-programs-v1"
+TRIED = ".easy-setup-programs-tried"
 MEMORY = 16384  # bytes of code memory of vector unit 1
 JUMPS = (0x20, 0x21, 0x24, 0x25)  # B, BAL, JR, JALR
 
@@ -143,7 +144,7 @@ def run(args, work, log, settings, look):
                     now = time.monotonic()
                     if text != before:
                         before, changed = text, now
-                    if now - began > args.minutes * 60 or now - changed > 300 or "[crash] the program crashed:" in text:
+                    if now - began > args.minutes * 60 or now - changed > 900 or "[crash] the program crashed:" in text:
                         raise
                     look(text)
         except BaseException:
@@ -172,8 +173,14 @@ def warm(args):
     except (OSError, UnicodeError, ValueError):
         pass
     marker.unlink(missing_ok=True)
-
     (args.cache / "vu").mkdir(parents=True, exist_ok=True)
+    # One attempt that failed or was cut off must not hold up every start of the game. Only a new setup tries again.
+    tried = args.cache / TRIED
+    if not args.progress and tried.is_file() and tried.read_text(encoding="utf-8", errors="replace") == checked:
+        print("The vector programs were not all prepared last time. The game compiles the rest while it runs. A new setup tries again.", flush=True)
+        return
+    tried.write_text(checked, encoding="utf-8")
+
     with tempfile.TemporaryDirectory(prefix="programs-", dir=args.cache, ignore_cleanup_errors=True) as directory:
         work = Path(directory)
         folder = work / "programs"
@@ -202,7 +209,7 @@ def warm(args):
         jobs = max(1, min(4, (os.cpu_count() or 2) // 2))
         text = run(args, work, args.cache / "easy-setup-programs.log",
                    {"PS2_VU_PREPARE": str(folder), "PS2_VU_LIVE_PRIORITY": "normal", "PS2_VU_LIVE_JOBS": str(jobs),
-                    "PS2_VU_LIVE_CHUNK": str(16 * jobs), "PS2_VU_LIVE_FIRST_CHUNK": str(16 * jobs)}, look)
+                    "PS2_VU_LIVE_CHUNK": str(8 * jobs), "PS2_VU_LIVE_FIRST_CHUNK": str(8 * jobs)}, look)
         places, programs = compiled(text)
         # The next start must take them all, or the game compiles them once more.
         again = run(args, work, args.cache / "easy-setup-programs-loaded.log", {}, lambda text: None)
@@ -216,6 +223,7 @@ def warm(args):
         pending = work / MARKER
         pending.write_text("\n".join((checked, *libraries)) + "\n", encoding="utf-8")
         pending.replace(marker)
+        tried.unlink(missing_ok=True)
 
 
 def main():
@@ -223,7 +231,7 @@ def main():
     for path in ("disc", "runner", "compiler", "cache"):
         parser.add_argument("--" + path, required=True, type=lambda value: Path(value).resolve())
     parser.add_argument("--program", type=lambda value: Path(value).resolve(), help="the program that a disc with a language selector starts")
-    parser.add_argument("--minutes", type=float, default=20)
+    parser.add_argument("--minutes", type=float, default=45)
     parser.add_argument("--progress", action="store_true")
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # so that the runner and its compilers end too
     try:

@@ -74,7 +74,7 @@ class ProgramsTests(unittest.TestCase):
         self.args.runner.write_text("#!/bin/sh\necho $$ > pid\nsleep 60\n")
         self.args.runner.chmod(0o755)
         step = [sys.executable, "-B", str(Path(programs.__file__).resolve()), "--disc", str(self.args.disc), "--runner", str(self.args.runner),
-                "--compiler", "clang++", "--cache", str(self.args.cache)]
+                "--compiler", "clang++", "--cache", str(self.args.cache), "--progress"]
         for how in ("the step is ended", "the setup above it is killed"):
             with self.subTest(how):
                 command = step if how == "the step is ended" else ["/bin/sh", "-c", '"$@"; true', "setup", *step]
@@ -132,6 +132,29 @@ class ProgramsTests(unittest.TestCase):
             self.warm()
         self.assertFalse((self.args.cache / programs.MARKER).exists())
         self.assertTrue((self.args.cache / "vu/0123abcd-one.so").is_file())  # what was finished stays
+
+    def test_a_failed_attempt_does_not_hold_up_the_next_start(self):
+        with self.simulate(loaded=4), self.assertRaises(OSError):
+            self.warm()
+        self.args.progress = False  # an ordinary start of the game
+        with self.simulate(loaded=5):
+            self.calls.clear()
+            self.assertIn("A new setup tries again", self.warm())
+            self.assertEqual(self.calls, [])
+            self.args.progress = True
+            self.assertIn("5 vector programs ready", self.warm())
+            self.args.progress = False
+            self.assertEqual(self.warm(), "")
+        self.assertFalse((self.args.cache / programs.TRIED).exists())
+
+    def test_an_attempt_that_was_cut_off_does_not_hold_up_the_next_start(self):
+        self.args.progress = False
+        with mock.patch.object(programs, "run", side_effect=SystemExit(143)), self.assertRaises(SystemExit):
+            self.warm()
+        with self.simulate(loaded=5):
+            self.assertIn("A new setup tries again", self.warm())
+            self.args.runner.write_bytes(b"another runner")  # an update tries again by itself
+            self.assertIn("5 vector programs ready", self.warm())
 
     def test_the_program_that_the_runner_was_built_from_is_read(self):
         self.assertEqual(programs.boot_programs(self.args.runner), [self.disc / "GAME_000.01"])

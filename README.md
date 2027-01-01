@@ -8,7 +8,7 @@ Prepare a native runner from your own PlayStation 2 disc with [ps2-native-recomp
 
 **No more compiling while you drive.** The game moves its graphics work through many small programs. Until now each one was compiled when the game first needed it, often in the middle of a race. Setup now finds all of them on your disc and compiles them beforehand, 128 on the disc used for the tests. That takes one to two minutes more. In a recorded evening from the title screen through a battle to saving the game, none was left to compile.
 
-**A slow disc drive no longer stops the game.** The game waited whenever a read from the disc image took long, for example while a hard disk woke up. Picture and sound stood still for that time. Another part of the program now reads the image, and the game goes on. In a test with a disk that fell asleep again and again, each pause lasted about 1.5 seconds before. Now none is longer than 0.1 seconds, and the sound never stops.
+**A failed preparation no longer holds up every start.** If the step that plays the start of the game unseen failed or was interrupted, the game tried it again before every start, for up to 20 minutes. Now it starts at once and compiles the rest while you play. Running the setup again repeats the step. Starts from RecompLauncher were not affected.
 
 **A clearer picture at every resolution.** The game draws two kinds of pictures in turn, and every second one sits half a line lower. The window laid them on top of each other at the same height, so edges and letters were double, even at 6x. What moved was visible twice, such as the running help text in the menus. Now each picture sits where it belongs, and only what stands still is mixed.
 
@@ -544,8 +544,8 @@ Checked on 1 January 2027 on Linux x64 with the European disc SLES-50115, on a s
 
 - Setup from an empty folder and over the public v1.0.3. The memory card stayed as it was. Setup stopped in the middle of the new step left nothing running, and the next setup finished it: 127 vector programs, no place left out.
 - The recorded evening, 23,800 pictures from the title screen through a battle to saving the game: every 50th picture (476) and the whole sound are identical to the public v1.0.3. v1.0.3 had to compile programs 23 times on the way, v1.0.4 not once.
-- With the image read beside the game the same evening ran to the end as well. The game chose another number plate and another rival, because a read arrived a moment later and the game draws these by lot.
-- Slow disk, 4,500 pictures, each read after 3 seconds of rest delayed by 1.5 seconds. Before: 16 stalls, each about 1.47 seconds without a new picture, 20.6 seconds without sound. After: the longest pause was 99 ms and the sound never stopped.
+- Each preparation step cut off in the middle, then two ordinary starts and a new setup: both starts went straight into the game, and the setup finished the step.
+- Reading the disc image beside the game, so that a slow disk does not stop the picture, was tried and left out. With delays of 5 seconds a loading screen never ended. A slow disk still stops the game for as long as a read takes, and the log now names it.
 - Pictures of the real window at 4x and 6x, in the menus and in a battle, without and with the new settings. While driving, two pictures in a row fit together half a line apart: the difference at the edges falls from about 45 to about 5 steps of 255. In the menus the thin white lines get a slightly softer edge, because the game draws those at the same height every time.
 - 6x with a simulated lack of graphics memory: the resolution stays, and both pictures are mixed everywhere as before.
 - F1 with real keys, closing the game while it compiles, and the tests of the engine.

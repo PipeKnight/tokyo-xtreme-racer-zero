@@ -2,7 +2,7 @@
 
 **No more compiling while you drive.** The game moves its graphics work through many small programs. Until now each one was compiled when the game first needed it, often in the middle of a race. Setup now finds all of them on your disc and compiles them beforehand, 128 on the disc used for the tests. That takes one to two minutes more. In a recorded evening from the title screen through a battle to saving the game, none was left to compile.
 
-**A slow disc drive no longer stops the game.** The game waited whenever a read from the disc image took long, for example while a hard disk woke up. Picture and sound stood still for that time. Another part of the program now reads the image, and the game goes on. In a test with a disk that fell asleep again and again, each pause lasted about 1.5 seconds before. Now none is longer than 0.1 seconds, and the sound never stops.
+**A failed preparation no longer holds up every start.** If the step that plays the start of the game unseen failed or was interrupted, the game tried it again before every start, for up to 20 minutes. Now it starts at once and compiles the rest while you play. Running the setup again repeats the step. Starts from RecompLauncher were not affected.
 
 **A clearer picture at every resolution.** The game draws two kinds of pictures in turn, and every second one sits half a line lower. The window laid them on top of each other at the same height, so edges and letters were double, even at 6x. What moved was visible twice, such as the running help text in the menus. Now each picture sits where it belongs, and only what stands still is mixed.
 
